@@ -3,9 +3,10 @@ TERMUX_PKG_DESCRIPTION="Interpreter for Infocom and other Z-machine interactive 
 TERMUX_PKG_LICENSE="GPL-2.0"
 TERMUX_PKG_MAINTAINER="@termux"
 # frotz does not depend on dialog or curl, but the zgames script we bundle below in termux_step_make_install() do.
-TERMUX_PKG_VERSION=2.54
+TERMUX_PKG_VERSION="2.55"
+TERMUX_PKG_REVISION=2
 TERMUX_PKG_SRCURL=https://gitlab.com/DavidGriffith/frotz/-/archive/${TERMUX_PKG_VERSION}/frotz-${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=ba39c07bdd00968f411a281e33916f37cd21c804c45a7bfbdf962cef73c24eef
+TERMUX_PKG_SHA256=766d6ee97692e93d04bed755494292ff625fb53d165982c60dbbc7275cbbc6e0
 TERMUX_PKG_DEPENDS="ncurses, dialog, curl"
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_GROUPS="games"

@@ -2,11 +2,14 @@ TERMUX_PKG_HOMEPAGE=https://mruby.org/
 TERMUX_PKG_DESCRIPTION="Lightweight implementation of the Ruby language"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION=3.1.0
-TERMUX_PKG_SRCURL=https://github.com/mruby/mruby/archive/${TERMUX_PKG_VERSION}.zip
-TERMUX_PKG_SHA256=826d8410f2a6965846679f0aa53234eeb20c9d9483fa714835937492197d2677
-TERMUX_PKG_DEPENDS="readline"
+TERMUX_PKG_VERSION="3.4.0"
+TERMUX_PKG_REVISION=1
+TERMUX_PKG_SRCURL=https://github.com/mruby/mruby/archive/refs/tags/${TERMUX_PKG_VERSION}.tar.gz
+TERMUX_PKG_SHA256=183711c7a26d932b5342e64860d16953f1cc6518d07b2c30a02937fb362563f8
+TERMUX_PKG_DEPENDS="libandroid-complex-math, readline"
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_PKG_AUTO_UPDATE=true
+TERMUX_PKG_UPDATE_METHOD=repology
 
 termux_step_make() {
 	export CC_FOR_TARGET="$CC"
@@ -16,6 +19,7 @@ termux_step_make() {
 		-DMRB_READLINE_HISTORY=\\<readline/history.h\\> \
 		"
 	export LDFLAGS_FOR_TARGET="$LDFLAGS -lncurses -lreadline"
+	LDFLAGS_FOR_TARGET+=" -landroid-complex-math"
 	unset CPPFLAGS CFLAGS LDFLAGS
 	export CC="$CC_FOR_BUILD"
 	export LD="$CC_FOR_BUILD"

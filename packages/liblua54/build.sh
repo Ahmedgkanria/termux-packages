@@ -2,9 +2,10 @@ TERMUX_PKG_HOMEPAGE=https://www.lua.org/
 TERMUX_PKG_DESCRIPTION="Shared library for the Lua interpreter"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION=5.4.4
+TERMUX_PKG_VERSION=5.4.8
+TERMUX_PKG_REVISION=3
 TERMUX_PKG_SRCURL=https://www.lua.org/ftp/lua-${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=164c7849653b80ae67bec4b7473b884bf5cc8d2dca05653475ec2ed27b9ebf61
+TERMUX_PKG_SHA256=4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae
 TERMUX_PKG_EXTRA_MAKE_ARGS=linux-readline
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_BREAKS="liblua-dev"
@@ -20,7 +21,7 @@ termux_step_configure() {
 termux_step_pre_configure() {
 	OLDAR="$AR"
 	AR+=" rcu"
-	CFLAGS+=" -fPIC -DLUA_COMPAT_5_2 -DLUA_COMPAT_UNPACK"
+	CFLAGS+=" -fPIC -DLUA_COMPAT_5_3"
 	export MYLDFLAGS=$LDFLAGS
 }
 
@@ -34,6 +35,8 @@ termux_step_make_install() {
 		INSTALL_MAN="$TERMUX_PREFIX/share/man/man1" \
 		install
 	install -Dm600 lua.pc "$TERMUX_PREFIX"/lib/pkgconfig/lua54.pc
+	ln -sf lua54.pc "$TERMUX_PREFIX"/lib/pkgconfig/lua5.4.pc
+	ln -sf lua54.pc "$TERMUX_PREFIX"/lib/pkgconfig/lua-5.4.pc
 }
 
 termux_step_post_make_install() {

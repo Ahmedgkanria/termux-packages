@@ -1,15 +1,21 @@
 TERMUX_PKG_HOMEPAGE=https://search.cpan.org/~pederst/rename/
 TERMUX_PKG_DESCRIPTION="renames multiple files using perl expressions."
 TERMUX_PKG_LICENSE="Artistic-License-2.0, GPL-2.0" # https://metacpan.org/pod/Software::License::Perl_5
-TERMUX_PKG_MAINTAINER="@ELWAER-M"
-TERMUX_PKG_VERSION=1.11
+TERMUX_PKG_MAINTAINER="@termux"
+TERMUX_PKG_VERSION=1.14
 TERMUX_PKG_SRCURL=https://cpan.metacpan.org/authors/id/P/PE/PEDERST/rename-${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=2f03f33d3a17d3a3599c83f514f0694fd833b606920132925e3fdbd8a1a3e44b
+TERMUX_PKG_SHA256=4d19e5cb8fb09fe35e6df69ae07132cf621b0b2a82f54149091bce630642adbd
 TERMUX_PKG_DEPENDS="perl"
+TERMUX_PKG_PLATFORM_INDEPENDENT=true
 TERMUX_PKG_BUILD_IN_SRC=true
+TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
+PREFIX=$TERMUX_PREFIX
+INSTALLSITEMAN1DIR=$TERMUX_PREFIX/share/man/man1
+INSTALLSITEMAN3DIR=$TERMUX_PREFIX/share/man/man3
+"
 
 termux_step_configure() {
-	perl Makefile.PL PREFIX=$TERMUX_PREFIX
+	perl Makefile.PL $TERMUX_PKG_EXTRA_CONFIGURE_ARGS
 }
 
 termux_step_post_massage() {
