@@ -2,8 +2,12 @@ TERMUX_PKG_HOMEPAGE=https://gitlab.xfce.org/xfce/xfce4-dev-tools
 TERMUX_PKG_DESCRIPTION="A collection of tools and macros for Xfce developers"
 TERMUX_PKG_LICENSE="GPL-2.0"
 TERMUX_PKG_MAINTAINER="@termux"
-_MAJOR_VERSION=4.17
-TERMUX_PKG_VERSION=${_MAJOR_VERSION}.2
-TERMUX_PKG_SRCURL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/${_MAJOR_VERSION}/xfce4-dev-tools-${TERMUX_PKG_VERSION}.tar.bz2
-TERMUX_PKG_SHA256=4501079488ee9eba007c2e2cea67755737faea887cd0e7330cc5fcbf7b397813
+TERMUX_PKG_VERSION="4.20.0"
+TERMUX_PKG_REVISION=1
+TERMUX_PKG_SRCURL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/${TERMUX_PKG_VERSION%.*}/xfce4-dev-tools-${TERMUX_PKG_VERSION}.tar.bz2
+TERMUX_PKG_SHA256=1fba39a08a0ecc771eaa3a3b6e4272a4f0b9e7c67d0f66e780cd6090cd4466aa
+TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="glib"
+TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
+ac_cv_prog_MESON=meson
+"

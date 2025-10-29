@@ -1,12 +1,17 @@
 TERMUX_PKG_HOMEPAGE=https://github.com/topgrade-rs/topgrade/
 TERMUX_PKG_DESCRIPTION="Upgrade all the things"
 TERMUX_PKG_LICENSE="GPL-3.0"
-TERMUX_PKG_MAINTAINER="@laurentlbm"
-TERMUX_PKG_VERSION="10.2.2"
+TERMUX_PKG_MAINTAINER="@termux"
+TERMUX_PKG_VERSION="16.0.4"
+TERMUX_PKG_REVISION=1
 TERMUX_PKG_SRCURL="https://github.com/topgrade-rs/topgrade/archive/v${TERMUX_PKG_VERSION}.tar.gz"
-TERMUX_PKG_SHA256=00dd0afa9ba166d61e63ea7387b3c6dfd6c905f5a42c1cefc394e7d0a869a6a1
+TERMUX_PKG_SHA256=62cfb4eacfe96ba74d510159812fb87076a31c595efd43eb44cb610ca11f5c9d
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_BUILD_IN_SRC=true
+
+termux_step_post_get_source() {
+	rm -f pyproject.toml
+}
 
 termux_step_post_massage() {
 	mkdir -p ./share/bash-completion/completions

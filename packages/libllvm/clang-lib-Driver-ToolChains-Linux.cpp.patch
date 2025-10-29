@@ -11,16 +11,15 @@
      return "lib32";
  
    if (Triple.getArch() == llvm::Triple::x86_64 && Triple.isX32())
-@@ -287,7 +287,7 @@
-   if (Triple.getVendor() == llvm::Triple::OpenEmbedded &&
-       Triple.isArch64Bit())
-     addPathIfExists(D, concat(SysRoot, "/usr", OSLibDir), Paths);
--  else
-+  else if (!IsAndroid)
-     addPathIfExists(D, concat(SysRoot, "/usr/lib/..", OSLibDir), Paths);
+@@ -287,6 +287,7 @@ Linux::Linux(const Driver &D, const llvm::Triple &Triple, const ArgList &Args)
+   }
+ 
+   addPathIfExists(D, concat(SysRoot, "/usr/lib", MultiarchTriple), Paths);
++  if (!IsAndroid)
+   addPathIfExists(D, concat(SysRoot, "/usr", OSLibDir), Paths);
    if (IsRISCV) {
      StringRef ABIName = tools::riscv::getRISCVABI(Args, Triple);
-@@ -311,7 +311,15 @@
+@@ -311,7 +311,20 @@
      addPathIfExists(D, D.Dir + "/../lib", Paths);
  
    addPathIfExists(D, concat(SysRoot, "/lib"), Paths);
@@ -32,7 +31,12 @@
 +  if (IsAndroid) {
 +    addPathIfExists(D, concat(SysRoot, "/usr/", MultiarchTriple, "/lib"), Paths);
 +    addPathIfExists(D, concat("/system/", OSLibDir), Paths);
-+    ExtraOpts.push_back("-rpath=" + SysRoot + "/usr/lib");
++    if (Args.hasFlag(options::OPT_ftermux_rpath, options::OPT_fno_termux_rpath, true)) {
++      if (nativeBuild)
++        ExtraOpts.push_back("-rpath=" + SysRoot + "/usr/lib");
++      else
++        ExtraOpts.push_back("-rpath=" + SysRoot + "/usr/" + MultiarchTriple + "/lib");
++    }
 +  }
  }
  

@@ -2,9 +2,10 @@ TERMUX_PKG_HOMEPAGE=https://github.com/kkdai/youtube
 TERMUX_PKG_DESCRIPTION="Download youtube video in Golang"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="Krishna kanhaiya @kcubeterm"
-TERMUX_PKG_VERSION="2.7.18"
+TERMUX_PKG_VERSION="2.10.4"
+TERMUX_PKG_REVISION=1
 TERMUX_PKG_SRCURL=https://github.com/kkdai/youtube/archive/v${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=d87fc03455b5b3c1dde4ca2b119c33279e3b4dae92fc2d161e64b04152619ac3
+TERMUX_PKG_SHA256=c1c282ae902d84f65ea3e891bb8da48525b5d9b0cc9662c277312d5cc402ea66
 TERMUX_PKG_AUTO_UPDATE=true
 
 termux_step_make() {

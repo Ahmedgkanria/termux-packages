@@ -1,10 +1,11 @@
 TERMUX_PKG_HOMEPAGE=https://docs.xfce.org/xfce/thunar/archive
 TERMUX_PKG_DESCRIPTION="This plugin allows one to extract and create archive from inside the Thunar file manager."
 TERMUX_PKG_LICENSE="LGPL-2.0"
-TERMUX_PKG_MAINTAINER="Yisus7u7 <dev.yisus@hotmail.com>"
-TERMUX_PKG_VERSION=0.5.0
-TERMUX_PKG_SRCURL=http://deb.debian.org/debian/pool/main/t/thunar-archive-plugin/thunar-archive-plugin_${TERMUX_PKG_VERSION}.orig.tar.bz2
-TERMUX_PKG_SHA256=8eca88a358282a5acdea72984db0d930efdf658b4bc5b82ef7bcd06224366ffa
-TERMUX_PKG_DEPENDS="atk, exo, gdk-pixbuf, glib, gtk3, harfbuzz, libcairo, libxfce4util, pango, thunar"
+TERMUX_PKG_MAINTAINER="@Yisus7u7"
+TERMUX_PKG_VERSION="0.6.0"
+TERMUX_PKG_REVISION=1
+TERMUX_PKG_SRCURL=https://archive.xfce.org/src/thunar-plugins/thunar-archive-plugin/${TERMUX_PKG_VERSION%.*}/thunar-archive-plugin-${TERMUX_PKG_VERSION}.tar.xz
+TERMUX_PKG_SHA256=692708cd047c7a552f2f85fe2ee32f19c7d5be5bf695d0288e8cadf50289db06
+TERMUX_PKG_AUTO_UPDATE=true
+TERMUX_PKG_DEPENDS="glib, gtk3, libxfce4util, thunar"
 TERMUX_PKG_RECOMMENDS="file-roller"
-TERMUX_PKG_BUILD_IN_SRC=true

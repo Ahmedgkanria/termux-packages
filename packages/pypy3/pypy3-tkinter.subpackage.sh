@@ -1,6 +1,5 @@
 TERMUX_SUBPKG_DESCRIPTION="Tkinter support for PyPy 3"
 TERMUX_SUBPKG_DEPENDS="tk"
-_MAJOR_VERSION=3.8
 TERMUX_SUBPKG_INCLUDE="
 opt/pypy3/lib/pypy$_MAJOR_VERSION/_tkinter/*
 "
@@ -10,7 +9,7 @@ termux_step_create_subpkg_debscripts() {
 	cat <<- PRERM_EOF > ./prerm
 	#!$TERMUX_PREFIX/bin/sh
 
-	if [ "$TERMUX_PACKAGE_FORMAT" != "pacman" ] && [ "\$1" != "remove" ]; then
+	if [ "$TERMUX_PACKAGE_FORMAT" = "debian" ] && [ "\$1" != "remove" ]; then
 	    exit 0
 	fi
 
